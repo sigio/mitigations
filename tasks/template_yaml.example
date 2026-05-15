@@ -34,4 +34,4 @@
     state: absent
   when:
     - (sigio_mitigations_name_name_name | default('present')) == 'present'
-  notify: "vm_drop_caches_3"
+  notify: "Trigger vm_drop_caches_3"

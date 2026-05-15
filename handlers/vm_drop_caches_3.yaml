@@ -1,6 +1,6 @@
 ---
 
-- name: vm_drop_caches_3
+- name: Trigger vm_drop_caches_3
   ansible.builtin.shell: "echo 3 > /proc/sys/vm/drop_caches"
   changed_when: false
   failed_when: false

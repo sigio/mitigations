@@ -3,7 +3,7 @@
 # tasks file for sigio.mitigations
 
 - name: Include task files except main.yaml
-  include_tasks: "{{ item }}"
+  ansible.builtin.include_tasks: "{{ item }}"
   loop: >-
     {{
       lookup('fileglob', '*.yaml', wantlist=True)

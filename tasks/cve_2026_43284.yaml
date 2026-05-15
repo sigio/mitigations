@@ -1,5 +1,4 @@
 ---
-
 # Source: https://forgejo.debian.net/linux/linux-vulnerability-mitigation/src/branch/main/mitigations/CVE-2026-43284
 # POC: Dirty Frag / Copy.Fail
 # CVE: 2026-43284
@@ -42,5 +41,4 @@
     loop_var: unload_module
   when:
     - (sigio_mitigations_cve_2026_31431 | default('present')) == 'present'
-  notify: "vm_drop_caches_3"
-
+  notify: "Trigger vm_drop_caches_3"

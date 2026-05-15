@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: CC-BY-SA-4.0
 ---
-- hosts: localhost
+- name: Test sigio.mitigations
+  hosts: localhost
   remote_user: root
   roles:
     - sigio.mitigations
