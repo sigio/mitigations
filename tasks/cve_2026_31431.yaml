@@ -7,6 +7,9 @@
 - name: "CVE-2026-31431 blacklist modules"
   ansible.builtin.copy:
     dest: "/etc/modprobe.d/cve_2026_31431.conf"
+    owner: "root"
+    group: "root"
+    mode: "0644"
     content: |
       # Name: Copy Fail
       # URL:  https://copy.fail

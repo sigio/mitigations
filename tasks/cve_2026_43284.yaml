@@ -7,6 +7,9 @@
 - name: "CVE_2026_43284 blacklist modules"
   ansible.builtin.copy:
     dest: "/etc/modprobe.d/cve_2026_43284.conf"
+    owner: "root"
+    group: "root"
+    mode: "0644"
     content: |
       # Name: Dirty Frag (Part 1) / Copy Fail 2
       # URL:  https://github.com/V4bel/dirtyfrag

@@ -16,6 +16,9 @@
 - name: "CVE-XXXX-XXXX blacklist modules"
   ansible.builtin.copy:
     dest: "/etc/modprobe.d/cve_xxxx_xxxxx.conf"
+    owner: "root"
+    group: "root"
+    mode: "0644"
     content: |
       # Name: name
       # URL:  url

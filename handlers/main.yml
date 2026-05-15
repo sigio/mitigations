@@ -1,9 +1,9 @@
-#SPDX-License-Identifier: CC-BY-SA-4.0
+# SPDX-License-Identifier: CC-BY-SA-4.0
 ---
 # handlers file for sigio.mitigations
 
 - name: Include handler files except main.yaml
-  include_tasks: "{{ item }}"
+  ansible.builtin.include_tasks: "{{ item }}"
   loop: >-
     {{
       lookup('fileglob', '*.yaml', wantlist=True)
