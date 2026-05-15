@@ -1,0 +1,43 @@
+---
+
+# Source: https://forgejo.debian.net/linux/linux-vulnerability-mitigation/src/branch/main/mitigations/CVE-2026-43284
+# POC: Dirty Frag / Copy.Fail
+# CVE: 2026-43284
+
+- name: "CVE_2026_43284 blacklist modules"
+  ansible.builtin.copy:
+    dest: "/etc/modprobe.d/cve_2026_43284.conf"
+    content: |
+      # Name: Dirty Frag (Part 1) / Copy Fail 2
+      # URL:  https://github.com/V4bel/dirtyfrag
+      # URL:  https://github.com/0xdeadbeefnetwork/Copy_Fail2-Electric_Boogaloo
+
+      blacklist esp4
+      install esp4 /bin/false
+
+      blacklist esp6
+      install esp6 /bin/false
+
+      blacklist xfrm_user
+      install xfrm_user /bin/false
+
+      blacklist xfrm_algo
+      install xfrm_algo /bin/false
+  when:
+    - (sigio_mitigations_cve_2026_43284 | default('present')) == 'present'
+
+- name: "CVE_2026_43284 Remove loaded modules"
+  community.general.modprobe:
+    name: "{{ unload_module }}"
+    state: absent
+  loop:
+    - esp4
+    - esp6
+    - xfrm_user
+    - xfrm_algo
+  loop_control:
+    loop_var: unload_module
+  when:
+    - (sigio_mitigations_cve_2026_31431 | default('present')) == 'present'
+  notify: "vm_drop_caches_3"
+
