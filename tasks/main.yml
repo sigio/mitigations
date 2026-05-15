@@ -1,0 +1,12 @@
+#SPDX-License-Identifier: CC-BY-SA-4.0
+---
+# tasks file for sigio.mitigations
+
+- name: Include task files except main.yaml
+  include_tasks: "{{ item }}"
+  loop: >-
+    {{
+      lookup('fileglob', '*.yaml', wantlist=True)
+      | reject('equalto', 'main.yaml')
+      | sort
+    }}
