@@ -1,0 +1,12 @@
+---
+
+# Source: https://forgejo.debian.net/linux/linux-vulnerability-mitigation/src/branch/main/mitigations/ssh-keysign-pwn
+# POC: https://github.com/0xdeadbeefnetwork/ssh-keysign-pwn
+
+- name: "yama.ptrace-scope"
+  ansible.posix.sysctl:
+    name: "kernel.yama.ptrace_scope"
+    value: "2"
+    state: "{{ sigio_mitigations_yama_ptrace_scope | default('present') }}"
+    sysctl_file: "/etc/sysctl.d/yama_ptrace_scope.conf"
+    sysctl_set: true
