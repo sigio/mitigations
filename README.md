@@ -41,3 +41,6 @@ Author Information
 ------------------
 
 Created by Mark Janssen for Sig-I/O Automatisering customers
+
+Source repo: https://git.sig-io.nl/sigio/mitigations
+Mirror: https://github.com/sigio/mitigations/
