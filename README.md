@@ -11,7 +11,12 @@ None
 Role Variables
 --------------
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+Every mitigation defaults to 'present', but each one can be disabled/removed
+by setting the variable sigio_mitigations_NAME to 'absent'
+
+Next update will have one mitigation that defaults to off, which is preventing
+any module loading after boot. Since this will have serious impact on systems
+this will need to be manually enabled.
 
 Dependencies
 ------------
@@ -25,7 +30,7 @@ Including an example of how to use your role (for instance, with variables passe
 
     - hosts: servers
       roles:
-         - { role: username.rolename, x: 42 }
+         - { role: sigio.mitigations }
 
 License
 -------
