@@ -1,0 +1,33 @@
+---
+
+# Source: https://forgejo.debian.net/linux/linux-vulnerability-mitigation/src/branch/main/mitigations/CVE-2026-43500
+# Source: https://forgejo.debian.net/linux/linux-vulnerability-mitigation/src/branch/main/mitigations/CVE-2026-46300
+# POC: https://github.com/V4bel/dirtyfrag
+# POC: https://github.com/v12-security/pocs/tree/main/fragnesia
+# CVE: 2026-43500 / 2026-46300
+
+- name: "CVE_2026_43500 blacklist modules"
+  ansible.builtin.copy:
+    dest: "/etc/modprobe.d/cve_2026_43500.conf"
+    content: |
+      # Name: Dirty Frag (Part 2) / Fragnesia
+      # URL: https://github.com/V4bel/dirtyfrag
+      # URL: https://github.com/v12-security/pocs/tree/main/fragnesia
+      #
+      blacklist rxrpc
+      install rxrpc /bin/false
+  when:
+    - (sigio_mitigations_cve_2026_43500 | default('present')) == 'present'
+
+- name: "CVE_2026_43500 Remove loaded modules"
+  community.general.modprobe:
+    name: "{{ unload_module }}"
+    state: absent
+  loop:
+    - rxrpc
+  loop_control:
+    loop_var: unload_module
+  when:
+    - (sigio_mitigations_cve_2026_43500 | default('present')) == 'present'
+  notify: "vm_drop_caches_3"
+
