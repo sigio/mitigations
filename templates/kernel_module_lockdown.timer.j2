@@ -1,0 +1,11 @@
+[Unit]
+Description=Delayed kernel module lockdown timer
+
+[Timer]
+OnBootSec={{ sigio_mitigations_kernel_module_lockdown_delay | default(900) }}
+Unit=kernel_module_lockdown.service
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

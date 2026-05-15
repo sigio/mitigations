@@ -1,0 +1,41 @@
+---
+
+# Source: Juerd
+# POC: None, this should prevent some future exploits w.r.t. unused kernel modules
+
+# Template systemd service to disable module loading after boot delay
+- name: "kernel-module-lockdown"
+  ansible.builtin.template:
+    src: "{{ servicename }}.j2"
+    dest: "/etc/systemd/system/{{ servicename }}"
+    owner: "root"
+    group: "root"
+    mode: "0644"
+  loop_control:
+    loop_var: servicename
+  loop:
+    - kernel_module_lockdown.service
+    - kernel_module_lockdown.timer
+  when:
+    - (sigio_mitigations_kernel_module_lockdown | default('false') | bool)
+
+- name: "Remove kernel-module-lockdown mitigations service"
+  ansible.builtin.file:
+    dest: "/etc/systemd/system/{{ servicename }}"
+    state: absent
+  loop_control:
+    loop_var: servicename
+  loop:
+    - kernel_module_lockdown.service
+    - kernel_module_lockdown.timer
+  when:
+    - not (sigio_mitigations_kernel_module_lockdown | default('false') | bool)
+
+- name: Enable systemd timer for kernel-module-lockdown
+  ansible.builtin.systemd:
+    name: kernel_module_lockdown.timer
+    enabled: "{{ 'true' if (sigio_mitigations_kernel_module_lockdown | default(false) | bool) else 'false' }}"
+    state: "{{ 'started' if (sigio_mitigations_kernel_module_lockdown | default(false) | bool) else 'stopped' }}"
+    daemon_reload: true
+  when:
+    - (sigio_mitigations_kernel_module_lockdown | default('false') | bool)

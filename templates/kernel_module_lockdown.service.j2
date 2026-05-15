@@ -1,0 +1,16 @@
+[Unit]
+Description=Disable kernel module loading (hardened, fully staged)
+After=multi-user.target
+After=systemd-modules-load.service
+After=systemd-udevd.service
+After=local-fs.target
+After=network-online.target
+Wants=network-online.target
+
+ConditionPathExists=!/run/kernel_module_lockdown.done
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep {{ sigio_mitigations_kernel_module_lockdown_delay | default(900) }}
+ExecStart=/bin/sh -c 'echo 1 > /proc/sys/kernel/modules_disabled'
+ExecStartPost=/bin/touch /run/kernel_module_lockdown.done

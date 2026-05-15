@@ -1,3 +1,18 @@
 #SPDX-License-Identifier: CC-BY-SA-4.0
 ---
 # defaults file for sigio.mitigations
+
+# By default, all mitigations will be active, individual mitigations can
+# be disabled by setting the sigio_mitigations_NAME value to false.
+#
+# Example:
+# sigio_mitigations_cve_2026_43500: false
+
+# Set the following to true to prevent any kernel-modules to be loaded
+# after system-boot (and a configurable delay). This should probably only
+# be done on systems without hot-plug hardware (VM's / Static servers)
+# as the only way to undo this is rebooting.
+
+sigio_mitigations_kernel_module_lockdown: false
+# How long after boot should be block module loading (forever)
+sigio_mitigations_kernel_module_lockdown_delay: 900
