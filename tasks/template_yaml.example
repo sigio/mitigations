@@ -1,0 +1,34 @@
+---
+
+# Source: <Source of the fix/mitigation>
+# POC: Link to POC / Exploit or CVE
+
+# Sysctl
+- name: "name"
+  ansible.posix.sysctl:
+    name: "kernel.key_name"
+    value: "2"
+    state: "{{ sigio_mitigations_name_name_name | default('present') }}"
+    sysctl_file: "/etc/sysctl.d/name_name_name.conf"
+    sysctl_set: true
+
+# Modprobe blacklist / File contents
+- name: "CVE-XXXX-XXXX blacklist modules"
+  ansible.builtin.copy:
+    dest: "/etc/modprobe.d/cve_xxxx_xxxxx.conf"
+    content: |
+      # Name: name
+      # URL:  url
+      blacklist xxxx
+      install xxxx /bin/false
+  when:
+    - (sigio_mitigations_name_name_name | default('present')) == 'present'
+
+# Remove active module
+- name: "CVE-XXXX-XXXXX Remove loaded XXX module"
+  community.general.modprobe:
+    name: xxxx
+    state: absent
+  when:
+    - (sigio_mitigations_name_name_name | default('present')) == 'present'
+  notify: "vm_drop_caches_3"
